@@ -102,7 +102,7 @@ class QuarterEnd(MonthEnd):
             when no other parameters are provided. Use positive values to move
             forward in time and negative values to move backward in time.
         kwargs : dict
-            Additional keyword arguments forwarded to the Timestamp
+            Additional keyword arguments forwarded to the Datetime
             constructor.
         '''
 
@@ -132,23 +132,17 @@ class QuarterEnd(MonthEnd):
                     "simultaneously."
                     )
 
-            month = self._ensure_int(month)
-
-            # validate month
-            (
-            Validator(
-                types=int,
+            month = self._ensure_int(
+                value=month,
+                name='month',
                 whitelist=self.scheme,
                 )
-            .validate(
-                month=month
-                )
-            )
 
         if has_quarter:
             quarter = self._ensure_int(
                 value=quarter,
                 name='quarter',
+                whitelist=[1, 2, 3, 4],
                 )
             month = self.scheme[quarter - 1]
 
@@ -304,7 +298,13 @@ class QuarterEnd(MonthEnd):
         if parsed is None:
             return None
 
-        year, quarter = (cls._ensure_int(x) for x in parsed)
+        year, quarter = (
+            cls._ensure_int(
+                value=value,
+                positive_only=True,
+                )
+            for value in parsed
+            )
 
         if not (1 <= quarter <= 4):
             raise ValueError(

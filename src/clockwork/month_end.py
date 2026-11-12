@@ -2,11 +2,11 @@ import datetime
 
 from oddments import Validator, UNSET
 
-from .timestamp import Timestamp
-from .constants import MONTHS_IN_YEAR
+from .constants import ISO_DATE_FORMAT, MONTHS_IN_YEAR
+from .date_time import Datetime
 
 
-class MonthEnd(Timestamp):
+class MonthEnd(Datetime):
     '''
     Description
     --------------------
@@ -26,7 +26,7 @@ class MonthEnd(Timestamp):
     #| Class Attributes                                                        |
     #╰-------------------------------------------------------------------------╯
 
-    repr_format = '%Y-%m-%d'
+    repr_format = ISO_DATE_FORMAT
     _increment = 1
 
 
@@ -44,7 +44,7 @@ class MonthEnd(Timestamp):
 
     @property
     def long_label(self):
-        return self.to_string('%Y-%m-%d')
+        return self.to_string(ISO_DATE_FORMAT)
 
 
     @property
@@ -147,11 +147,8 @@ class MonthEnd(Timestamp):
                 f'of {self.month_name} {self.year}'
                 )
 
-        if not self.is_normalized:
-            return (
-                'the time component must be normalized (i.e. all zoroes), '
-                f'got: {self.time}'
-                )
+        if self.has_time_component:
+            return f'it includes a time component: {self.time}'
 
 
     def _init_dt(
@@ -179,7 +176,7 @@ class MonthEnd(Timestamp):
             parameters are provided. Use positive values to move forward in
             time and negative values to move backward in time.
         kwargs : dict
-            Additional keyword arguments are forwarded to the Timestamp
+            Additional keyword arguments are forwarded to the Datetime
             constructor.
         '''
 
@@ -208,7 +205,11 @@ class MonthEnd(Timestamp):
 
             if has_year_or_month:
                 year, month = (
-                    self._ensure_int(value=v, name=k)
+                    self._ensure_int(
+                        value=v,
+                        name=k,
+                        positive_only=True,
+                        )
                     for k, v in {
                         'year': year,
                         'month': month,
@@ -239,5 +240,5 @@ class MonthEnd(Timestamp):
                 tzinfo=_target_tz,
                 )
 
-        self._dt = self._normalize(self._dt)
+        self._dt = self._to_midnight(self._dt)
         self._validate()

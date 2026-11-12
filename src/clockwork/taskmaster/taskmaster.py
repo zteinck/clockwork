@@ -4,7 +4,7 @@ import uuid
 
 import oddments as odd
 
-from ..timestamp import Timestamp
+from ..date_time import Datetime
 from ._scheduler import TaskScheduler
 from ._task import Task
 
@@ -147,9 +147,9 @@ class TaskMaster:
             constituent time.
         interval : int
             schedule.Scheduler.every interval argument
-        start : Timestamp
+        start : Datetime
             If not None, job will be not be added until this datetime
-        expiry : Timestamp
+        expiry : Datetime
             If not None, job will be set inactive and stop running after this
             datetime
         kwargs : keyword arguments
@@ -168,7 +168,7 @@ class TaskMaster:
         if not hasattr(cls, 'scheduler'):
             cls.scheduler = TaskScheduler()
 
-        now = Timestamp()
+        now = Datetime()
 
         if (start and start > now) or (expiry and expiry < now):
             return

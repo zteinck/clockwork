@@ -1,12 +1,13 @@
-from .timestamp import Timestamp
+from .constants import ISO_DATE_FORMAT, UTC
+from .date_time import Datetime
+from .decorators import print_duration
 from .month_end import MonthEnd
 from .quarter_end import QuarterEnd
-from .decorators import print_duration
 
 from .utils import (
     format_duration,
     temporal_format_to_regex,
     )
 
-__version__ = '0.7.1'
+__version__ = '0.8.0'
 __author__ = 'Zachary Einck <zacharyeinck@gmail.com>'

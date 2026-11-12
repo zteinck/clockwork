@@ -32,7 +32,7 @@ def other_to_delta(func):
             return delta
 
         # Otherwise, 'other' is assumed to be a delta and the resulting
-        # Timestamp object is returned.
+        # Datetime object is returned.
         delta = self._build_delta(other)
         dt = func(self, delta)
         ts = self._make_base(dt)
@@ -84,8 +84,8 @@ def handle_next_last(func):
 
         Returns
         ------------
-        shifted : Timestamp
-            Timestamp instance
+        shifted : Datetime
+            Datetime instance
         '''
 
         (

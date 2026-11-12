@@ -4,7 +4,7 @@ from contextlib import redirect_stdout
 
 from schedule import CancelJob
 
-from ..timestamp import Timestamp
+from ..date_time import Datetime
 from ..utils import format_duration
 
 from .utils import (
@@ -38,7 +38,7 @@ class Task:
         name of job
     at : str
         at time string
-    expiry : Timestamp
+    expiry : Datetime
         If not None, job will be set inactive and stop running after this
         datetime
     func : func
@@ -173,12 +173,12 @@ class Task:
 
             self.update_table(active=0 if set_inactive else 1)
 
-        if self.expiry and self.expiry < Timestamp():
+        if self.expiry and self.expiry < Datetime():
             update_status('cancelled on expiration', set_inactive=True)
             if self.verbose:
                 print('Killing', end=' ')
                 print(self.name, end='')
-                print(f' @ {Timestamp()} ->', end=' ')
+                print(f' @ {Datetime()} ->', end=' ')
                 print('Job Cancelled')
 
         # cancel job if it was cancelled on cascasde or
@@ -195,16 +195,16 @@ class Task:
                 if self.verbose:
                     print('Running', end=' ')
                     print(self.name, end='')
-                    print(f' @ {Timestamp()} ->', end=' ')
+                    print(f' @ {Datetime()} ->', end=' ')
 
                 if self.restrict_to_business_hours \
-                    and not Timestamp().is_business_hours:
+                    and not Datetime().is_business_hours:
                     raise PrerequisiteError(
                         'cannot execute outside of business hours'
                         )
 
                 if self.restrict_to_business_days \
-                    and not Timestamp().is_business_day:
+                    and not Datetime().is_business_day:
                     raise PrerequisiteError(
                         'cannot execute during the weekend'
                         )
