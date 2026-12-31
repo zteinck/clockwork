@@ -1,6 +1,6 @@
 [project]
 name = "clockwork"
-version = "0.8.0"
+version = "0.8.1"
 description = "Toolkit for time-related operations including scheduling, logging, date manipulation, and more."
 authors = [
     { name = "Zachary Einck", email = "zacharyeinck@gmail.com" }

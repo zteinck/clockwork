@@ -9,5 +9,5 @@ from .utils import (
     temporal_format_to_regex,
     )
 
-__version__ = '0.8.0'
+__version__ = '0.8.1'
 __author__ = 'Zachary Einck <zacharyeinck@gmail.com>'
