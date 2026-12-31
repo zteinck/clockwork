@@ -324,6 +324,7 @@ class Datetime:
     def last_month_end(self):
         ''' returns most recent month end relative to self '''
         month_end_cls = self._get_month_end_cls()
+
         year, month = self.year, self.month
 
         if not self.is_month_end:
@@ -345,12 +346,17 @@ class Datetime:
     def last_quarter_end(self):
         ''' returns most recent quarter end relative to self '''
         quarter_end_cls = self._get_quarter_end_cls()
+
         year, month = self.year, self.month
 
         if not self.is_quarter_end:
+            year, month = self._get_prior_month(
+                year=year,
+                month=month,
+                )
             year, month = quarter_end_cls._backtrack_to_scheme(
-                year=self.year,
-                month=self.month,
+                year=year,
+                month=month,
                 )
 
         quarter_end = quarter_end_cls(
